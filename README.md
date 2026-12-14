@@ -11,16 +11,18 @@
 [![macOS](https://img.shields.io/badge/macOS-notarized-success?logo=apple&logoColor=white)](#macos)
 [![Swift Package Manager](https://img.shields.io/badge/SPM-iOS%2015%20%7C%20tvOS%2015-F05138?logo=swift&logoColor=white)](#swift-package-for-app-developers)
 
-StreamX DVR is a self-hosted DVR for the StreamX app. It records live IPTV channels from your Xtream or M3U provider, downloads past programmes through catch-up, and plays the recordings back on your iPhone, iPad and Apple TV over your local network.
+StreamX DVR is a self-hosted DVR for the StreamX app. It records live channels from the playlists you added in StreamX, records programmes that already aired from the channel's replay, and plays the recordings on your iPhone, iPad and Apple TV at home, over your local network.
+
+Record only content you have the right to record.
 
 Run it on a Mac, a Windows PC, a Linux server, a NAS or a Raspberry Pi. Everything is configured from a built-in web admin.
 
 ## Features
 
 - **Scheduled and recurring recordings**, with start-early and end-late padding.
-- **Catch-up downloads** of programmes that already aired, and an automatic catch-up fallback when a live recording fails.
-- **Provider-aware**: never opens more simultaneous streams than your provider allows.
-- **Commercial detection** (optional, Comskip) with skip markers in the StreamX player. The original video is never modified.
+- **Replay recordings** of programmes that already aired, and an automatic replay fallback when a live recording fails.
+- **Playlist-aware**: never opens more streams at once than your playlist allows.
+- **Break detection** (optional, Comskip) with Skip Break in the StreamX player. The original video is never modified.
 - **Stream copy, no transcoding**: recordings keep the original quality and use little CPU.
 - **Secure pairing**: a 6-digit code pairs each device; every request is signed and stream credentials are encrypted at rest.
 - **Automatic discovery** on the local network (Bonjour).
@@ -130,12 +132,12 @@ services:
 - **Pairing code**: `docker exec -it streamx-dvr streamx-dvr pair`.
 - **Updates**: pull a newer tag and recreate the container (`docker compose pull && docker compose up -d`). The container never updates itself.
 - **Tags**: `latest`, `<major>.<minor>` (for example `0.1`) and the exact version (for example `0.1.13`).
-- **Commercial detection** works as in the desktop apps: the image includes Comskip (from 0.1.17).
+- **Break detection** works as in the desktop apps: the image includes Comskip (from 0.1.17).
 
 ## Headless server
 
 1. Download and extract the archive for your platform.
-2. Install FFmpeg and ffprobe 7 or newer and put them on `PATH` (or pass `--ffmpeg-path`). Linux archives include Comskip for commercial detection (keep it next to `streamx-dvr`); on macOS and Windows, put Comskip on `PATH`.
+2. Install FFmpeg and ffprobe 7 or newer and put them on `PATH` (or pass `--ffmpeg-path`). Linux archives include Comskip for break detection (keep it next to `streamx-dvr`); on macOS and Windows, put Comskip on `PATH`.
 3. Start the server:
 
 ```bash
@@ -148,7 +150,7 @@ services:
 ## Set up and pair
 
 1. Open the web admin at `http://<server-address>:8181/`. Without a password, it only opens on the server machine itself: set one in **Settings** (or `streamx-dvr admin set-password`) to reach it from another device.
-2. Optionally adjust the recordings folder, default padding and provider connection limits in **Settings**. Providers come from the StreamX app: nothing to enter on the server.
+2. Optionally adjust the recordings folder, default padding and playlist stream limits in **Settings**. Playlists come from the StreamX app: nothing to enter on the server.
 3. Open pairing from the **Pairing** page (or run `streamx-dvr pair`) to get a 6-digit code.
 4. In the StreamX app, open **Settings → Advanced → Recording DVR**, pick the server found on your network (or enter its address and port 8181), and enter the code.
 
@@ -187,7 +189,7 @@ A valid signature prints `Signature and comment signature verified`; its trusted
 ## Security and privacy
 
 - StreamX DVR is designed for your **local network**. Do not expose port 8181 to the internet.
-- Your provider URLs and credentials stay on your server, encrypted at rest. They are never sent back to the app or written to logs.
+- Your playlist addresses and logins stay on your server, encrypted at rest. They are never sent back to the app or written to logs.
 - While a recording runs, the stream URL is on FFmpeg's command line, so other user accounts on the same machine can see it. Run the server where you trust the other local users.
 
 ## Swift package (for app developers)
