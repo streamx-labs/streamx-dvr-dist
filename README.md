@@ -31,16 +31,16 @@ Run it on a Mac, a Windows PC, a Linux server, a NAS or a Raspberry Pi. Everythi
 ## Downloads
 
 <!-- release-downloads:start -->
-Latest release: **[0.2.0](https://github.com/streamx-labs/streamx-dvr-dist/releases/tag/v0.2.0)**
+Latest release: **[0.2.1](https://github.com/streamx-labs/streamx-dvr-dist/releases/tag/v0.2.1)**
 
 | Platform | Desktop app / installer | Headless server |
 |---|---|---|
-| macOS (Apple Silicon) | [StreamX DVR.dmg](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/streamx-dvr-companion_0.2.0_darwin-aarch64.dmg) | [streamx-dvr_0.2.0_darwin-aarch64.tar.gz](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/streamx-dvr_0.2.0_darwin-aarch64.tar.gz) |
-| Windows (x64) | [Installer (.exe)](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/streamx-dvr-companion_0.2.0_windows-x86_64-setup.exe) | [streamx-dvr_0.2.0_windows-x86_64.zip](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/streamx-dvr_0.2.0_windows-x86_64.zip) |
-| Linux (x64) | [setup.sh](#linux-systemd) | [streamx-dvr_0.2.0_linux-x86_64.tar.gz](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/streamx-dvr_0.2.0_linux-x86_64.tar.gz) |
-| Linux (arm64, Raspberry Pi) | [setup.sh](#linux-systemd) | [streamx-dvr_0.2.0_linux-aarch64.tar.gz](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/streamx-dvr_0.2.0_linux-aarch64.tar.gz) |
+| macOS (Apple Silicon) | [StreamX DVR.dmg](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.1/streamx-dvr-companion_0.2.1_darwin-aarch64.dmg) | [streamx-dvr_0.2.1_darwin-aarch64.tar.gz](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.1/streamx-dvr_0.2.1_darwin-aarch64.tar.gz) |
+| Windows (x64) | [Installer (.exe)](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.1/streamx-dvr-companion_0.2.1_windows-x86_64-setup.exe) | [streamx-dvr_0.2.1_windows-x86_64.zip](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.1/streamx-dvr_0.2.1_windows-x86_64.zip) |
+| Linux (x64) | [setup.sh](#linux-systemd) | [streamx-dvr_0.2.1_linux-x86_64.tar.gz](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.1/streamx-dvr_0.2.1_linux-x86_64.tar.gz) |
+| Linux (arm64, Raspberry Pi) | [setup.sh](#linux-systemd) | [streamx-dvr_0.2.1_linux-aarch64.tar.gz](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.1/streamx-dvr_0.2.1_linux-aarch64.tar.gz) |
 
-Docker: `ghcr.io/streamx-labs/streamx-dvr:0.2.0` · Checksums: [SHA256SUMS](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/SHA256SUMS)
+Docker: `ghcr.io/streamx-labs/streamx-dvr:0.2.1` · Checksums: [SHA256SUMS](https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.1/SHA256SUMS)
 <!-- release-downloads:end -->
 
 All files, including previous versions, are on the [Releases](https://github.com/streamx-labs/streamx-dvr-dist/releases) page.
@@ -198,7 +198,7 @@ This repository is also the Swift package `StreamXPairing` (iOS 15 and tvOS 15, 
 
 <!-- release-spm:start -->
 ```swift
-.package(url: "https://github.com/streamx-labs/streamx-dvr-dist.git", from: "0.2.0")
+.package(url: "https://github.com/streamx-labs/streamx-dvr-dist.git", from: "0.2.1")
 ```
 <!-- release-spm:end -->
 

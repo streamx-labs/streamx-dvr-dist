@@ -833,9 +833,13 @@ enum PairingError: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
      */
     case AlreadyFinished
     /**
-     * `seal_field` got a key that is not the 32-byte `Keys.field_key`.
+     * The field key must be 32 bytes.
      */
     case InvalidKey
+    /**
+     * The sealed field is malformed or failed authentication.
+     */
+    case InvalidCiphertext
 
     
 
@@ -869,6 +873,7 @@ public struct FfiConverterTypePairingError: FfiConverterRustBuffer {
         case 2: return .ConfirmationFailed
         case 3: return .AlreadyFinished
         case 4: return .InvalidKey
+        case 5: return .InvalidCiphertext
 
          default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -896,6 +901,10 @@ public struct FfiConverterTypePairingError: FfiConverterRustBuffer {
         case .InvalidKey:
             writeInt(&buf, Int32(4))
         
+        
+        case .InvalidCiphertext:
+            writeInt(&buf, Int32(5))
+        
         }
     }
 }
@@ -913,6 +922,18 @@ public func FfiConverterTypePairingError_lift(_ buf: RustBuffer) throws -> Pairi
 #endif
 public func FfiConverterTypePairingError_lower(_ value: PairingError) -> RustBuffer {
     return FfiConverterTypePairingError.lower(value)
+}
+/**
+ * Authenticate and open a base64-encoded field using the paired device's field key.
+ */
+public func openField(fieldKey: Data, sealed: String)throws  -> String  {
+    return try  FfiConverterString.lift(try rustCallWithError(FfiConverterTypePairingError_lift) {
+        uniffiCallStatus in
+    uniffi_streamx_pairing_fn_func_open_field(
+        FfiConverterData.lower(fieldKey),
+        FfiConverterString.lower(sealed),uniffiCallStatus
+    )
+})
 }
 /**
  * base64(nonce ‖ ciphertext) under the paired field key (`Keys.field_key`, 32 bytes).
@@ -958,6 +979,9 @@ private let initializationResult: InitializationResult = {
     let scaffolding_contract_version = ffi_streamx_pairing_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
+    }
+    if (uniffi_streamx_pairing_checksum_func_open_field() != 29808) {
+        return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_streamx_pairing_checksum_func_seal_field() != 8132) {
         return InitializationResult.apiChecksumMismatch
