@@ -1,5 +1,5 @@
 // swift-tools-version:5.9
-// Generated for StreamX DVR 0.1.18; binary and bindings are released together.
+// Generated for StreamX DVR 0.2.0; binary and bindings are released together.
 import PackageDescription
 
 let package = Package(
@@ -9,8 +9,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "StreamXPairingFFI",
-            url: "https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.1.18/StreamXPairing.xcframework.zip",
-            checksum: "67643418912618991b1b8284663df518142dcc5b986cca1b9b40694c7248ecd1"
+            url: "https://github.com/streamx-labs/streamx-dvr-dist/releases/download/v0.2.0/StreamXPairing.xcframework.zip",
+            checksum: "e9348c8d6c046fdbf91c41ab24df0fa932861236c4dfd61800cce4c4ef136252"
         ),
         .target(name: "StreamXPairing", dependencies: ["StreamXPairingFFI"], sources: ["StreamXPairing.swift"]),
     ]
