@@ -11,7 +11,7 @@
 [![macOS](https://img.shields.io/badge/macOS-notarized-success?logo=apple&logoColor=white)](#macos)
 [![Swift Package Manager](https://img.shields.io/badge/SPM-iOS%2015%20%7C%20tvOS%2015-F05138?logo=swift&logoColor=white)](#swift-package-for-app-developers)
 
-StreamX DVR is a self-hosted DVR for the StreamX app. It records live channels from the playlists you added in StreamX, records programmes that already aired from the channel's replay, and plays the recordings on your iPhone, iPad and Apple TV at home, over your local network.
+StreamX DVR is a self-hosted DVR for the StreamX app. It records live channels from the playlists you added in StreamX and plays the recordings on your iPhone, iPad and Apple TV at home, over your local network.
 
 Record only content you have the right to record.
 
@@ -20,7 +20,6 @@ Run it on a Mac, a Windows PC, a Linux server, a NAS or a Raspberry Pi. Everythi
 ## Features
 
 - **Scheduled and recurring recordings**, with start-early and end-late padding.
-- **Replay recordings** of programmes that already aired, and an automatic replay fallback when a live recording fails.
 - **Playlist-aware**: never opens more streams at once than your playlist allows.
 - **Break detection** (optional, Comskip) with Skip Break in the StreamX player. The original video is never modified.
 - **Stream copy, no transcoding**: recordings keep the original quality and use little CPU.
