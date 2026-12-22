@@ -151,7 +151,7 @@ services:
 1. Open the web admin at `http://<server-address>:8181/`. Without a password, it only opens on the server machine itself: set one in **Settings** (or `streamx-dvr admin set-password`) to reach it from another device.
 2. Optionally adjust the recordings folder, default padding and playlist stream limits in **Settings**. Playlists come from the StreamX app: nothing to enter on the server.
 3. Open pairing from the **Pairing** page (or run `streamx-dvr pair`) to get a 6-digit code.
-4. In the StreamX app, open **Settings → Advanced → Recording DVR**, pick the server found on your network (or enter its address and port 8181), and enter the code.
+4. In the StreamX app, open **Settings → DVR**, choose **Get Started**, pick the server found on your network (or enter its address and port 8181), and enter the code.
 
 You can then schedule recordings from the guide, a channel or the player, and watch them in **My recordings**. Requires a StreamX app version with DVR support.
 
